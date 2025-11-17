@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2025-11-17 18:26:12 by Eclipse SUMO sumo Version 1.24.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="grid.net.xml"/>
+        <route-files value="routes.rou.xml"/>
+        <additional-files value="tls.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="tripinfo.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="100"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="-1"/>
+    </processing>
+
+    <report>
+        <verbose value="true"/>
+        <no-warnings value="false"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="flow_0.0" depart="0.00" departLane="e_north_in_0" departPos="2.10" departSpeed="14.31" departDelay="0.00" arrival="31.00" arrivalLane="e_west_out_0" arrivalPos="189.60" arrivalSpeed="13.54" duration="31.00" routeLength="386.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.36" rerouteNo="0" devices="tripinfo_flow_0.0" vType="motorcycle" speedFactor="1.03" vaporized=""/>
+    <tripinfo id="flow_2.0" depart="1.00" departLane="e_north_in_0" departPos="10.10" departSpeed="8.42" departDelay="1.00" arrival="33.00" arrivalLane="e_south_out_0" arrivalPos="189.60" arrivalSpeed="13.58" duration="32.00" routeLength="389.90" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.59" rerouteNo="0" devices="tripinfo_flow_2.0" vType="bus_truck" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="flow_1.0" depart="0.00" departLane="e_north_in_1" departPos="4.60" departSpeed="11.54" departDelay="0.00" arrival="52.00" arrivalLane="e_east_out_1" arrivalPos="189.60" arrivalSpeed="11.34" duration="52.00" routeLength="393.95" waitingTime="9.00" waitingCount="1" stopTime="0.00" timeLoss="16.46" rerouteNo="0" devices="tripinfo_flow_1.0" vType="car" speedFactor="0.83" vaporized=""/>
+</tripinfos>

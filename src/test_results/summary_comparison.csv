@@ -1,0 +1,3 @@
+Scenario,Baseline_Avg_Travel_Time,Model_Avg_Travel_Time,Travel_Time_Improvement_%,Baseline_Avg_Waiting_Time,Model_Avg_Waiting_Time,Waiting_Time_Improvement_%,Baseline_Vehicles_Completed,Model_Vehicles_Completed,Baseline_Vehicles_Incomplete,Model_Vehicles_Incomplete,Baseline_Completion_Rate_%,Model_Completion_Rate_%
+"Scenario 1
+Directional Dominance (Heavy N-S)",59.56,39.26,34.08327736736065,0.95,0.94,1.0526315789473695,768,375,20,139,97.46192893401016,72.95719844357976

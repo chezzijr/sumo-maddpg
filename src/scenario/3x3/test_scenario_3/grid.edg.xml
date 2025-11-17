@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<edges>
+  <edge id="e_north_in" from="n_north" to="n0" numLanes="2" speed="13.89"/>
+  <edge id="e_north_out" from="n0" to="n_north" numLanes="2" speed="13.89"/>
+  <edge id="e_south_in" from="n_south" to="n0" numLanes="2" speed="13.89"/>
+  <edge id="e_south_out" from="n0" to="n_south" numLanes="2" speed="13.89"/>
+  <edge id="e_east_in" from="n_east" to="n0" numLanes="2" speed="13.89"/>
+  <edge id="e_east_out" from="n0" to="n_east" numLanes="2" speed="13.89"/>
+  <edge id="e_west_in" from="n_west" to="n0" numLanes="2" speed="13.89"/>
+  <edge id="e_west_out" from="n0" to="n_west" numLanes="2" speed="13.89"/>
+</edges>

@@ -1,0 +1,172 @@
+<?xml version="1.0" ?>
+<routes>
+  <include href="vtypes.add.xml"/>
+  <flow id="flow_0" type="motorcycle" begin="0" end="1800" vehsPerHour="131" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_north_in e_south_out" probability="0.7"/>
+      <route edges="e_north_in e_east_out" probability="0.15"/>
+      <route edges="e_north_in e_west_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_1" type="car" begin="0" end="1800" vehsPerHour="35" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_north_in e_south_out" probability="0.7"/>
+      <route edges="e_north_in e_east_out" probability="0.15"/>
+      <route edges="e_north_in e_west_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_2" type="bus_truck" begin="0" end="1800" vehsPerHour="8" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_north_in e_south_out" probability="0.7"/>
+      <route edges="e_north_in e_east_out" probability="0.15"/>
+      <route edges="e_north_in e_west_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_3" type="motorcycle" begin="1800" end="3600" vehsPerHour="131" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_north_in e_south_out" probability="0.7"/>
+      <route edges="e_north_in e_east_out" probability="0.15"/>
+      <route edges="e_north_in e_west_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_4" type="car" begin="1800" end="3600" vehsPerHour="35" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_north_in e_south_out" probability="0.7"/>
+      <route edges="e_north_in e_east_out" probability="0.15"/>
+      <route edges="e_north_in e_west_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_5" type="bus_truck" begin="1800" end="3600" vehsPerHour="8" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_north_in e_south_out" probability="0.7"/>
+      <route edges="e_north_in e_east_out" probability="0.15"/>
+      <route edges="e_north_in e_west_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_6" type="motorcycle" begin="0" end="1800" vehsPerHour="131" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_south_in e_north_out" probability="0.7"/>
+      <route edges="e_south_in e_west_out" probability="0.15"/>
+      <route edges="e_south_in e_east_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_7" type="car" begin="0" end="1800" vehsPerHour="35" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_south_in e_north_out" probability="0.7"/>
+      <route edges="e_south_in e_west_out" probability="0.15"/>
+      <route edges="e_south_in e_east_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_8" type="bus_truck" begin="0" end="1800" vehsPerHour="8" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_south_in e_north_out" probability="0.7"/>
+      <route edges="e_south_in e_west_out" probability="0.15"/>
+      <route edges="e_south_in e_east_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_9" type="motorcycle" begin="1800" end="3600" vehsPerHour="131" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_south_in e_north_out" probability="0.7"/>
+      <route edges="e_south_in e_west_out" probability="0.15"/>
+      <route edges="e_south_in e_east_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_10" type="car" begin="1800" end="3600" vehsPerHour="35" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_south_in e_north_out" probability="0.7"/>
+      <route edges="e_south_in e_west_out" probability="0.15"/>
+      <route edges="e_south_in e_east_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_11" type="bus_truck" begin="1800" end="3600" vehsPerHour="8" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_south_in e_north_out" probability="0.7"/>
+      <route edges="e_south_in e_west_out" probability="0.15"/>
+      <route edges="e_south_in e_east_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_12" type="motorcycle" begin="0" end="1800" vehsPerHour="219" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_east_in e_west_out" probability="0.7"/>
+      <route edges="e_east_in e_south_out" probability="0.15"/>
+      <route edges="e_east_in e_north_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_13" type="car" begin="0" end="1800" vehsPerHour="58" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_east_in e_west_out" probability="0.7"/>
+      <route edges="e_east_in e_south_out" probability="0.15"/>
+      <route edges="e_east_in e_north_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_14" type="bus_truck" begin="0" end="1800" vehsPerHour="14" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_east_in e_west_out" probability="0.7"/>
+      <route edges="e_east_in e_south_out" probability="0.15"/>
+      <route edges="e_east_in e_north_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_15" type="motorcycle" begin="1800" end="3600" vehsPerHour="394" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_east_in e_west_out" probability="0.7"/>
+      <route edges="e_east_in e_south_out" probability="0.15"/>
+      <route edges="e_east_in e_north_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_16" type="car" begin="1800" end="3600" vehsPerHour="105" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_east_in e_west_out" probability="0.7"/>
+      <route edges="e_east_in e_south_out" probability="0.15"/>
+      <route edges="e_east_in e_north_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_17" type="bus_truck" begin="1800" end="3600" vehsPerHour="26" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_east_in e_west_out" probability="0.7"/>
+      <route edges="e_east_in e_south_out" probability="0.15"/>
+      <route edges="e_east_in e_north_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_18" type="motorcycle" begin="0" end="1800" vehsPerHour="394" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_west_in e_east_out" probability="0.7"/>
+      <route edges="e_west_in e_north_out" probability="0.15"/>
+      <route edges="e_west_in e_south_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_19" type="car" begin="0" end="1800" vehsPerHour="105" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_west_in e_east_out" probability="0.7"/>
+      <route edges="e_west_in e_north_out" probability="0.15"/>
+      <route edges="e_west_in e_south_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_20" type="bus_truck" begin="0" end="1800" vehsPerHour="26" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_west_in e_east_out" probability="0.7"/>
+      <route edges="e_west_in e_north_out" probability="0.15"/>
+      <route edges="e_west_in e_south_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_21" type="motorcycle" begin="1800" end="3600" vehsPerHour="219" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_west_in e_east_out" probability="0.7"/>
+      <route edges="e_west_in e_north_out" probability="0.15"/>
+      <route edges="e_west_in e_south_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_22" type="car" begin="1800" end="3600" vehsPerHour="58" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_west_in e_east_out" probability="0.7"/>
+      <route edges="e_west_in e_north_out" probability="0.15"/>
+      <route edges="e_west_in e_south_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+  <flow id="flow_23" type="bus_truck" begin="1800" end="3600" vehsPerHour="14" departLane="best" departSpeed="max">
+    <routeDistribution>
+      <route edges="e_west_in e_east_out" probability="0.7"/>
+      <route edges="e_west_in e_north_out" probability="0.15"/>
+      <route edges="e_west_in e_south_out" probability="0.15"/>
+    </routeDistribution>
+  </flow>
+</routes>
