@@ -85,7 +85,7 @@ class ReplayMemory:
 
 
 class MADDPG(nn.Module):
-    def __init__(self, n_agents, obs_dim, action_dim, lr=1e-3, gamma=0.99, batch_size=64, tau=1e-3, device=None):
+    def __init__(self, n_agents, obs_dim, action_dim, lr=1e-4, gamma=0.99, batch_size=64, tau=1e-3, device=None):
         super(MADDPG, self).__init__()
 
         # Set device: use provided device, or default to CPU
@@ -109,9 +109,9 @@ class MADDPG(nn.Module):
         self.memory = ReplayMemory(capacity=5000, device=self.device)
 
         self.eps = 0.9
-        self.eps_decay = 0.99
+        self.eps_decay = 0.999  # Slower decay for better exploration of all 4 actions
         self.eps_threshold = 0.01
-        self.eps_update_step = 100
+        self.eps_update_step = 50  # Update more frequently for smoother decay
         self.step = 0
 
     def init_actors(self):
@@ -143,6 +143,12 @@ class MADDPG(nn.Module):
             action = np.argmax(action_prob)
         return action, action_prob
 
+    def get_policy_distribution(self, obs, i):
+        """Get pure policy distribution without epsilon-greedy exploration"""
+        obs = torch.from_numpy(obs).float().to(self.device)
+        action_prob = self.actors[i](obs).detach().cpu().numpy()
+        return action_prob
+
     def push(self, transition):
         before_state, actions, state, rewards, dones = transition
         before_state = before_state.flatten()
@@ -172,6 +178,7 @@ class MADDPG(nn.Module):
         value_loss = self.mse_loss(target_q, current_q)
         self.critic_optimizers[i].zero_grad()
         value_loss.backward()
+        torch.nn.utils.clip_grad_norm_(self.critics[i].parameters(), max_norm=0.5)
         self.critic_optimizers[i].step()
 
         # update actor network
@@ -179,10 +186,20 @@ class MADDPG(nn.Module):
         states_reshaped = states.view(self.batch_size, -1, self.obs_dim)
         actions = torch.cat([self.actors[j](states_reshaped[:, j]) for j in range(self.n_agents)], dim=1)
 
+        # Compute Q-value for policy gradient
+        q_values = self.critics[i](states, actions).mean()
 
-        policy_loss = -self.critics[i](states, actions).mean()
+        # Compute entropy for agent i's actions (encourages exploration)
+        agent_i_actions = self.actors[i](states_reshaped[:, i])
+        eps = 1e-8  # numerical stability
+        entropy = -(agent_i_actions * torch.log(agent_i_actions + eps)).sum(dim=1).mean()
+
+        # Combined loss: maximize Q-values and entropy
+        policy_loss = -q_values - 0.01 * entropy
+
         self.actor_optimizers[i].zero_grad()
         policy_loss.backward()
+        torch.nn.utils.clip_grad_norm_(self.actors[i].parameters(), max_norm=0.5)
         self.actor_optimizers[i].step()
 
         # update target network

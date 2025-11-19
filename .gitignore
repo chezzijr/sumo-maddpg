@@ -28,3 +28,7 @@ build
 
 /logs/*
 /lib/*
+
+__pycache__/
+results/3x3/**
+src/training.log

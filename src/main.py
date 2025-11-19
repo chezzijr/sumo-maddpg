@@ -2,6 +2,7 @@ import os
 import sys
 import argparse
 import time
+import numpy as np
 import matplotlib.pyplot as plt
 import torch
 
@@ -28,7 +29,7 @@ if __name__ == "__main__":
     state_dim = 40
     action_dim = 4  # Main phase control: EW through, EW left, NS through, NS left
     n_agents = 9
-    n_episode = 50
+    n_episode = 100
 
     # Device configuration: automatically use GPU if available, otherwise CPU
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -60,13 +61,30 @@ if __name__ == "__main__":
         episode_start_time = time.time()
         log_interval = 10  # Log every 10 steps
 
+        # Action distribution tracking
+        actual_behavior_probs = []  # Stores action probs from select_action (with epsilon-greedy)
+        learned_policy_probs = []   # Stores pure policy probs without exploration
+
         while not done:
             step_count += 1
             # select action according to a given state
+            step_actual_probs = []
+            step_policy_probs = []
             for i in range(n_agents):
                 action, action_prob = agent.select_action(state[i, :], i)
                 actions[i] = action
                 action_probs[i] = action_prob
+
+                # Track actual behavior (with epsilon-greedy)
+                step_actual_probs.append(action_prob)
+
+                # Track learned policy (pure network output, no exploration)
+                policy_prob = agent.get_policy_distribution(state[i, :], i)
+                step_policy_probs.append(policy_prob)
+
+            # Accumulate distributions for this step (averaged across agents)
+            actual_behavior_probs.append(np.mean(step_actual_probs, axis=0))
+            learned_policy_probs.append(np.mean(step_policy_probs, axis=0))
 
             # apply action and get next state and reward
             before_state = state
@@ -86,9 +104,9 @@ if __name__ == "__main__":
                 agent.update_eps()
 
             # Periodic step logging
-            if step_count % log_interval == 0:
-                status = "Training" if agent.train_start() else "Exploring"
-                print(f"[Ep {episode+1}, Step {step_count}] {status}... (eps={agent.eps:.3f})")
+            # if step_count % log_interval == 0:
+            #     status = "Training" if agent.train_start() else "Exploring"
+            #     print(f"[Ep {episode+1}, Step {step_count}] {status}... (eps={agent.eps:.3f})")
 
             if done:
                 break
@@ -102,6 +120,24 @@ if __name__ == "__main__":
         print(f"[Episode {episode+1} Complete] Steps: {step_count} | "
               f"Avg Travel Time: {average_traveling_time:.2f} | "
               f"Epsilon: {agent.eps:.3f} | Duration: {episode_duration:.1f}s")
+
+        # Action distribution summary
+        if len(actual_behavior_probs) > 0:
+            # Compute average distributions across all steps
+            avg_actual_dist = np.mean(actual_behavior_probs, axis=0)
+            avg_policy_dist = np.mean(learned_policy_probs, axis=0)
+
+            # Compute entropy: H = -Σ(p * log(p))
+            # Add small epsilon to avoid log(0)
+            eps_entropy = 1e-10
+            actual_entropy = -np.sum(avg_actual_dist * np.log(avg_actual_dist + eps_entropy))
+            policy_entropy = -np.sum(avg_policy_dist * np.log(avg_policy_dist + eps_entropy))
+
+            print(f"[Action Distribution Summary]")
+            print(f"  Actual Behavior (with exploration, eps={agent.eps:.3f}): "
+                  f"[{', '.join([f'{p:.3f}' for p in avg_actual_dist])}] | Entropy: {actual_entropy:.3f}")
+            print(f"  Learned Policy (pure network):                "
+                  f"[{', '.join([f'{p:.3f}' for p in avg_policy_dist])}] | Entropy: {policy_entropy:.3f}")
 
         # Periodic checkpoint saving
         checkpoint_interval = 10

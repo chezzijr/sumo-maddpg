@@ -175,13 +175,29 @@ class TrafficEnv:
         return state, reward, done
 
     def get_reward(self):
-        reward = [0.0 for _ in range(self.n_intersections)]
-        for i, intersection_ID in enumerate(traci.trafficlight.getIDList()):
-            for lane in traci.trafficlight.getControlledLanes(intersection_ID):
-                reward[i] += traci.lane.getLastStepHaltingNumber(lane)
+        # Get simulation-wide metrics
+        arrived = traci.simulation.getArrivedNumber()
+        loaded = traci.simulation.getLoadedNumber()
+        inserted = traci.simulation.getDepartedNumber()
+        waiting_to_enter = loaded - inserted  # Critical: vehicles blocked from entering
 
-        reward = -np.array(reward)
-        return reward
+        reward = [0.0 for _ in range(self.n_intersections)]
+
+        for i, intersection_ID in enumerate(traci.trafficlight.getIDList()):
+            # Local: penalize halting vehicles at this intersection
+            halting = sum(traci.lane.getLastStepHaltingNumber(lane)
+                         for lane in traci.trafficlight.getControlledLanes(intersection_ID))
+
+            # Global (shared): reward completed trips
+            throughput_bonus = arrived / self.n_intersections
+
+            # Global (shared): penalize vehicles that can't enter network
+            insertion_penalty = waiting_to_enter / self.n_intersections
+
+            # Combined: balance long-term (throughput) vs short-term (halting)
+            reward[i] = throughput_bonus - 0.1 * halting - 0.5 * insertion_penalty
+
+        return np.array(reward)
 
     def get_done(self):
         # Episode ends when either all vehicles are gone OR time limit reached (3600 seconds)
