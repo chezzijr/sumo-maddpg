@@ -1,3 +1,0 @@
-Scenario,Baseline_Avg_Travel_Time,Model_Avg_Travel_Time,Travel_Time_Improvement_%,Baseline_Avg_Waiting_Time,Model_Avg_Waiting_Time,Waiting_Time_Improvement_%,Baseline_Vehicles_Completed,Model_Vehicles_Completed,Baseline_Vehicles_Incomplete,Model_Vehicles_Incomplete,Baseline_Completion_Rate_%,Model_Completion_Rate_%
-"Scenario 3
-Single Dominant Direction (80% West)",109.73,61.93,43.56146906042104,0.95,0.95,0.0,505,531,55,30,90.17857142857143,94.6524064171123

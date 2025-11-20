@@ -30,5 +30,6 @@ build
 /lib/*
 
 __pycache__/
-results/3x3/**
-src/training.log
+src/results/3x3/*
+src/test_results/*
+src/training.log*
